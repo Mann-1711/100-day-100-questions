@@ -1,57 +1,68 @@
-# Day 66 – Number Triangle Pattern
+## Day 67 – Pascal's Triangle
 
 ### Problem Statement
-Write a Python program to print a number triangle where each row `i` contains numbers from 1 to `i`.
+Write a program to print Pascal's Triangle for `n` rows.
 
 ### File
-`Day_66.py`
+`day67_pascal_triangle.py`
 
 ### Concepts Used
-- Nested For Loops
-- `range()` Function
-- Loop Counters
-- Number Patterns
-- `print()` and `end` parameter
+- Nested `for` loops
+- Lists
+- List indexing
+- `len()` function
+- `append()` method
+- Variables and arithmetic operations
+- String multiplication for spacing
 
 ### Logic
-1. Take the height of the triangle as input from the user.
-2. Use an outer `for` loop to control the rows, starting from 1 and ending at `n`.
-3. Use an inner `for` loop to print numbers from 1 to the current row number `i`.
-4. Use `print(a, end="")` to print numbers on the same line.
-5. Use `print()` after the inner loop to move to the next row.
+1. Take the number of rows as input.
+2. Initialize the first row as `[1]`.
+3. Use an outer loop to control the number of rows.
+4. Print spaces to align the triangle.
+5. Use an inner loop to print the current row.
+6. Create a new row starting with `1`.
+7. Add adjacent elements of the previous row to calculate the middle numbers.
+8. Append another `1` at the end of the new row.
+9. Update the current row using the newly generated row.
+10. Repeat until all rows are printed.
 
 ### Code
-
 ```python
-n = int(input("Enter any number:"))
+n = int(input("Enter number of rows: "))
 
-for i in range(1, n + 1):
-    for a in range(1, i + 1):
-        print(a, end="")
+row = [1]
+
+for i in range(n):
+    print(" " * (n-i), end="")
+
+    for num in row:
+        print(num, end=" ")
+
     print()
+
+    new_row = [1]
+
+    for a in range(len(row)-1):
+        total = row[a] + row[a+1]
+        new_row.append(total)
+
+    new_row.append(1)
+    row = new_row
 ```
 
 ### Example Output
+For `n = 5`:
 
-**Input:**
 ```text
-Enter any number: 5
-```
-
-**Output:**
-```text
-1
-12
-123
-1234
-12345
+     1
+    1 1
+   1 2 1
+  1 3 3 1
+ 1 4 6 4 1
 ```
 
 ### Key Learning
-- Practised nested `for` loops.
-- Understood how the outer loop controls rows.
-- Learned how the inner loop controls the numbers printed in each row.
-- Improved understanding of Python's `range()` function.
-- Practised using `end=""` to print multiple values on the same line.
+Learned how to generate Pascal's Triangle dynamically using nested loops and lists. Understood how list indexing helps access adjacent elements and how the `append()` method builds each new row using the previous row.
 
-**Day 66/100 – Consistency over shortcuts.**
+**Day 67/100 – Completed**
