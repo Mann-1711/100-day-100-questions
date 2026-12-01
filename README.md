@@ -1,68 +1,43 @@
-## Day 67 – Pascal's Triangle
+## Day 68 – Find the Length of a String Without Using an Inbuilt Function
 
 ### Problem Statement
-Write a program to print Pascal's Triangle for `n` rows.
+Write a program to find the length of a string without using an inbuilt function like `len()`.
 
 ### File
-`day67_pascal_triangle.py`
+`day68_string_length.py`
 
 ### Concepts Used
-- Nested `for` loops
-- Lists
-- List indexing
-- `len()` function
-- `append()` method
-- Variables and arithmetic operations
-- String multiplication for spacing
+- Strings
+- `for` loops
+- Variables
+- Iteration
+- Counter variable
 
 ### Logic
-1. Take the number of rows as input.
-2. Initialize the first row as `[1]`.
-3. Use an outer loop to control the number of rows.
-4. Print spaces to align the triangle.
-5. Use an inner loop to print the current row.
-6. Create a new row starting with `1`.
-7. Add adjacent elements of the previous row to calculate the middle numbers.
-8. Append another `1` at the end of the new row.
-9. Update the current row using the newly generated row.
-10. Repeat until all rows are printed.
+1. Take a string as input from the user.
+2. Initialize a counter variable `count = 0`.
+3. Use a `for` loop to iterate through each character of the string.
+4. Increase the counter by 1 for every character.
+5. Print the final value of the counter.
 
 ### Code
 ```python
-n = int(input("Enter number of rows: "))
+s = input("Enter any string value: ")
+count = 0
 
-row = [1]
+for items in s:
+    count += 1
 
-for i in range(n):
-    print(" " * (n-i), end="")
-
-    for num in row:
-        print(num, end=" ")
-
-    print()
-
-    new_row = [1]
-
-    for a in range(len(row)-1):
-        total = row[a] + row[a+1]
-        new_row.append(total)
-
-    new_row.append(1)
-    row = new_row
+print(count)
 ```
 
 ### Example Output
-For `n = 5`:
-
 ```text
-     1
-    1 1
-   1 2 1
-  1 3 3 1
- 1 4 6 4 1
+Enter any string value: Hello
+5
 ```
 
 ### Key Learning
-Learned how to generate Pascal's Triangle dynamically using nested loops and lists. Understood how list indexing helps access adjacent elements and how the `append()` method builds each new row using the previous row.
+Learned how to iterate through a string character by character using a `for` loop. Understood how a counter variable can calculate the length of a string without using the built-in `len()` function.
 
-**Day 67/100 – Completed**
+**Day 68/100 – Completed**
