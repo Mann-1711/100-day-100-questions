@@ -1,43 +1,59 @@
-## Day 68 – Find the Length of a String Without Using an Inbuilt Function
+## Question 69: Count Vowels and Consonants in a String
 
 ### Problem Statement
-Write a program to find the length of a string without using an inbuilt function like `len()`.
+Write a program to count the number of vowels and consonants in a given string.
 
 ### File
-`day68_string_length.py`
+`day69_vowels_consonants.py`
 
 ### Concepts Used
-- Strings
-- `for` loops
-- Variables
-- Iteration
-- Counter variable
+- String manipulation
+- `for` loop
+- `if-elif` conditional statements
+- `in` operator
+- `isalpha()` method
+- `lower()` method
+- Counter variables
 
 ### Logic
-1. Take a string as input from the user.
-2. Initialize a counter variable `count = 0`.
-3. Use a `for` loop to iterate through each character of the string.
-4. Increase the counter by 1 for every character.
-5. Print the final value of the counter.
+1. Take a string as input and convert it to lowercase.
+2. Initialize two counters: `vowels` and `consonants`.
+3. Iterate through each character using a `for` loop.
+4. Check whether the character belongs to `"aeiou"`.
+5. If true, increment the vowel counter.
+6. Otherwise, check whether the character is an alphabet using `isalpha()`.
+7. If true, increment the consonant counter.
+8. Print both counts.
 
 ### Code
 ```python
-s = input("Enter any string value: ")
-count = 0
+s = input("Enter any string value: ").lower()
 
-for items in s:
-    count += 1
+vowels = 0
+consonants = 0
 
-print(count)
+for i in s:
+    if i in "aeiou":
+        vowels += 1
+    elif i.isalpha():
+        consonants += 1
+
+print("Vowels:", vowels)
+print("Consonants:", consonants)
 ```
 
 ### Example Output
 ```text
-Enter any string value: Hello
-5
+Enter any string value: Python 123 Programming!
+
+Vowels: 4
+Consonants: 14
 ```
 
 ### Key Learning
-Learned how to iterate through a string character by character using a `for` loop. Understood how a counter variable can calculate the length of a string without using the built-in `len()` function.
+- Learned how to differentiate vowels and consonants.
+- Understood how to use `isalpha()` to identify alphabetic characters.
+- Practised string iteration and conditional counting.
+- Learned to ignore spaces, numbers and special characters.
 
-**Day 68/100 – Completed**
+**Day 69/100** 🚀
