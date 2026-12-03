@@ -1,59 +1,45 @@
-## Question 69: Count Vowels and Consonants in a String
+## Question 70: Count the Number of Words in a Sentence
 
 ### Problem Statement
-Write a program to count the number of vowels and consonants in a given string.
+Write a program to count the total number of words in a given sentence.
 
 ### File
-`day69_vowels_consonants.py`
+`day70_count_words.py`
 
 ### Concepts Used
 - String manipulation
-- `for` loop
-- `if-elif` conditional statements
-- `in` operator
-- `isalpha()` method
-- `lower()` method
-- Counter variables
+- `split()` method
+- `len()` function
+- Variables
+- User input
 
 ### Logic
-1. Take a string as input and convert it to lowercase.
-2. Initialize two counters: `vowels` and `consonants`.
-3. Iterate through each character using a `for` loop.
-4. Check whether the character belongs to `"aeiou"`.
-5. If true, increment the vowel counter.
-6. Otherwise, check whether the character is an alphabet using `isalpha()`.
-7. If true, increment the consonant counter.
-8. Print both counts.
+1. Take a sentence as input from the user.
+2. Use the `split()` method to separate the sentence into individual words.
+3. Store the resulting words in a list.
+4. Use the `len()` function to count the number of elements in the list.
+5. Display the total number of words.
 
 ### Code
 ```python
-s = input("Enter any string value: ").lower()
+sen = input("Enter any sentence: ")
 
-vowels = 0
-consonants = 0
+words = sen.split()
+count = len(words)
 
-for i in s:
-    if i in "aeiou":
-        vowels += 1
-    elif i.isalpha():
-        consonants += 1
-
-print("Vowels:", vowels)
-print("Consonants:", consonants)
+print("Number of words:", count)
 ```
 
 ### Example Output
 ```text
-Enter any string value: Python 123 Programming!
-
-Vowels: 4
-Consonants: 14
+Enter any sentence: I love Python programming
+Number of words: 4
 ```
 
 ### Key Learning
-- Learned how to differentiate vowels and consonants.
-- Understood how to use `isalpha()` to identify alphabetic characters.
-- Practised string iteration and conditional counting.
-- Learned to ignore spaces, numbers and special characters.
+- Learned how to count words in a sentence.
+- Understood how the `split()` method separates words using whitespace.
+- Practised using `len()` to count list elements.
+- Learned that `split()` handles multiple spaces between words automatically.
 
-**Day 69/100** 🚀
+**Day 70/100** 🚀
