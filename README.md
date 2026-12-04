@@ -1,45 +1,43 @@
-## Question 70: Count the Number of Words in a Sentence
+## Question 71: Reverse a String
 
 ### Problem Statement
-Write a program to count the total number of words in a given sentence.
+Write a Python program to reverse a given string.
 
 ### File
-`day70_count_words.py`
+`day71_reverse_string.py`
 
 ### Concepts Used
-- String manipulation
-- `split()` method
-- `len()` function
+- Strings
+- String indexing
+- String slicing
 - Variables
 - User input
 
 ### Logic
-1. Take a sentence as input from the user.
-2. Use the `split()` method to separate the sentence into individual words.
-3. Store the resulting words in a list.
-4. Use the `len()` function to count the number of elements in the list.
-5. Display the total number of words.
+1. Take a string as input from the user.
+2. Reverse the string using Python slicing.
+3. The slicing syntax `[::-1]` traverses the string backwards.
+4. Display the reversed string.
 
 ### Code
 ```python
-sen = input("Enter any sentence: ")
+s = input("Enter any string: ")
 
-words = sen.split()
-count = len(words)
+reverse = s[::-1]
 
-print("Number of words:", count)
+print("Reversed string:", reverse)
 ```
 
 ### Example Output
 ```text
-Enter any sentence: I love Python programming
-Number of words: 4
+Enter any string: Python
+Reversed string: nohtyP
 ```
 
 ### Key Learning
-- Learned how to count words in a sentence.
-- Understood how the `split()` method separates words using whitespace.
-- Practised using `len()` to count list elements.
-- Learned that `split()` handles multiple spaces between words automatically.
+- Learned how to reverse a string.
+- Understood Python string slicing.
+- Learned how a negative step (`-1`) traverses a string backwards.
+- Practised string manipulation.
 
-**Day 70/100** 🚀
+**Day 71/100** 🚀
