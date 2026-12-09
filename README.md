@@ -1,60 +1,50 @@
-## Day 74: Check Whether a String Is a Palindrome
+## Day 75: Remove All Spaces from a String
 
 ### Problem Statement
-Write a Python program to check whether a given string is a palindrome or not.
-
-A palindrome is a string that reads the same forward and backward.
+Write a Python program to remove all spaces from a given string without using built-in string replacement functions.
 
 ### File
-`day74_string_palindrome.py`
+`day75_remove_spaces.py`
 
 ### Concepts Used
 - Strings
 - For loops
+- Conditional statements (`if`)
 - String concatenation
-- String reversal using iteration
-- Conditional statements (`if-else`)
-- String comparison
+- String comparison (`!=`)
+- User input
 
 ### Logic
 1. Take a string as input from the user.
-2. Initialize an empty string to store the reversed string.
+2. Initialize an empty string to store the result.
 3. Iterate through each character of the original string.
-4. Add each character to the beginning of the reversed string.
-5. Compare the original string with the reversed string.
-6. If both strings are equal, print that the string is a palindrome.
-7. Otherwise, print that the string is not a palindrome.
+4. Check whether the current character is not equal to a space.
+5. If it is not a space, add it to the new string.
+6. Skip all space characters.
+7. Print the final string without spaces.
 
 ### Code
 ```python
 s = input("Enter any string: ")
-bc = ""
+new = ""
 
 for char in s:
-    bc = char + bc
+    if char != " ":
+        new = new + char
 
-if s == bc:
-    print("This string is a palindrome.")
-else:
-    print("This string is not a palindrome.")
+print(new)
 ```
 
-### Example Output 1
+### Example Output
 ```text
-Enter any string: madam
-This string is a palindrome.
-```
-
-### Example Output 2
-```text
-Enter any string: hello
-This string is not a palindrome.
+Enter any string: I love Python programming
+IlovePythonprogramming
 ```
 
 ### Key Learning
-- Learned how to reverse a string using a for loop.
-- Understood how adding characters at the beginning reverses a string.
-- Practised comparing two strings using the equality operator (`==`).
-- Improved understanding of string manipulation and conditional statements.
+- Learned how to remove spaces using a for loop and conditional statements.
+- Practised checking characters using the inequality operator (`!=`).
+- Improved understanding of string traversal and concatenation.
+- Learned how to construct a new string by selectively adding characters.
 
-**Day 74/100 – 100 Days of Code**
+**Day 75/100 – 100 Days of Code**
