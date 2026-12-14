@@ -1,67 +1,61 @@
-## Day 78 – Toggle Case of Each Character in a String
+## Day 79 – Read and Print N Elements in an Array
 
 ### Problem Statement
-Write a Python program to toggle the case of every alphabetic character in a string. Convert uppercase letters to lowercase and lowercase letters to uppercase without using built-in case conversion methods.
+Write a Python program to read `n` integer elements from the user, store them in an array, and print the complete array.
 
 ### File
-`day78_toggle_case.py`
+`day79_read_and_print_array.py`
 
 ### Concepts Used
-- Strings
+- Python arrays
+- `array` module
+- Array initialization
 - For loop
-- If-elif-else conditions
-- ASCII values
-- `ord()` and `chr()`
-- String concatenation
-- Character comparison
+- User input
+- `append()` method
+- Integer type code (`'i'`)
 
 ### Logic
-1. Take a string as input.
-2. Create an empty string to store the result.
-3. Traverse the original string using a for loop.
-4. Use `ord()` to obtain the ASCII value of each character.
-5. If the value is between 65 and 90, add 32 to convert uppercase to lowercase.
-6. If the value is between 97 and 122, subtract 32 to convert lowercase to uppercase.
-7. Otherwise, keep the character unchanged.
-8. Append each converted character to the result string.
-9. Print the final string.
+1. Import the `array` module.
+2. Create an empty integer array using `array('i', [])`.
+3. Take the number of elements (`n`) as input.
+4. Use a for loop to repeat the input process `n` times.
+5. Take an integer input during each iteration.
+6. Use `append()` to add the entered element to the array.
+7. Print the complete array.
 
 ### Code
 ```python
-s = input("Enter any string: ")
-str2 = ""
+from array import array
 
-for char in s:
-    i = ord(char)
+ar = array('i', [])
+n = int(input("Enter any number: "))
 
-    if i >= 65 and i <= 90:
-        i = i + 32
-        a = chr(i)
-        str2 = str2 + a
+for i in range(1, n + 1):
+    a = int(input("Enter any term: "))
+    ar.append(a)
 
-    elif i >= 97 and i <= 122:
-        i = i - 32
-        b = chr(i)
-        str2 = str2 + b
-
-    else:
-        str2 = str2 + char
-
-print(str2)
+print(ar)
 ```
 
 ### Example Output
 ```text
-Enter any string: HelLo World 123!
-hELlO wORLD 123!
+Enter any number: 4
+Enter any term: 10
+Enter any term: 20
+Enter any term: 30
+Enter any term: 40
+
+array('i', [10, 20, 30, 40])
 ```
 
 ### Key Learning
-- ASCII values of uppercase English letters range from 65 to 90.
-- ASCII values of lowercase English letters range from 97 to 122.
-- The difference between corresponding uppercase and lowercase ASCII values is 32.
-- `ord()` converts a character into its numerical code, while `chr()` converts a numerical code into a character.
-- Numbers, spaces and special characters remain unchanged.
+- Python's `array` module allows storing elements of a specified data type.
+- The type code `'i'` represents signed integers.
+- `append()` adds a new element to the end of an array.
+- A for loop can be used to take a fixed number of inputs.
+- Unlike a regular Python list, an integer array stores elements of its specified type.
 
 ### Progress
-**Day 78/100 – Completed**
+**Day 79/100 – Completed**
+
