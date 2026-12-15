@@ -1,61 +1,76 @@
-## Day 79 – Read and Print N Elements in an Array
+## Day 80 – Sum and Average of Array Elements
 
 ### Problem Statement
-Write a Python program to read `n` integer elements from the user, store them in an array, and print the complete array.
+Write a Python program to read `n` integer elements into an array and calculate the sum and average of all its elements.
 
 ### File
-`day79_read_and_print_array.py`
+`day80_sum_and_average_of_array.py`
 
 ### Concepts Used
 - Python arrays
 - `array` module
-- Array initialization
 - For loop
 - User input
 - `append()` method
-- Integer type code (`'i'`)
+- `len()` function
+- Accumulator variable
+- Arithmetic operations
 
 ### Logic
-1. Import the `array` module.
-2. Create an empty integer array using `array('i', [])`.
-3. Take the number of elements (`n`) as input.
-4. Use a for loop to repeat the input process `n` times.
-5. Take an integer input during each iteration.
-6. Use `append()` to add the entered element to the array.
-7. Print the complete array.
+1. Import the array module.
+2. Take the number of elements (`n`) as input.
+3. Initialize an empty integer array.
+4. Initialize `total = 0` to store the sum.
+5. Use a for loop to take `n` integer inputs.
+6. Append each input to the array.
+7. Add each entered number to `total`.
+8. Use `len()` to calculate the number of elements.
+9. Calculate the average by dividing the total by the number of elements.
+10. Display the sum and average.
 
 ### Code
 ```python
 from array import array
 
+n = int(input("Enter n: "))
 ar = array('i', [])
-n = int(input("Enter any number: "))
+total = 0
 
 for i in range(1, n + 1):
-    a = int(input("Enter any term: "))
-    ar.append(a)
+    an = int(input("Enter any number: "))
+    ar.append(an)
+    total = total + an
 
-print(ar)
+l = len(ar)
+
+print("Array:", ar)
+print("Sum =", total)
+
+if l > 0:
+    print("Average =", total / l)
+else:
+    print("Average cannot be calculated for an empty array.")
 ```
 
 ### Example Output
 ```text
-Enter any number: 4
-Enter any term: 10
-Enter any term: 20
-Enter any term: 30
-Enter any term: 40
+Enter n: 4
+Enter any number: 10
+Enter any number: 20
+Enter any number: 30
+Enter any number: 40
 
-array('i', [10, 20, 30, 40])
+Array: array('i', [10, 20, 30, 40])
+Sum = 100
+Average = 25.0
 ```
 
 ### Key Learning
-- Python's `array` module allows storing elements of a specified data type.
-- The type code `'i'` represents signed integers.
-- `append()` adds a new element to the end of an array.
-- A for loop can be used to take a fixed number of inputs.
-- Unlike a regular Python list, an integer array stores elements of its specified type.
+- An accumulator variable can calculate the sum while collecting input.
+- `append()` adds elements to an array.
+- `len()` returns the total number of elements.
+- Average is calculated by dividing the sum by the number of elements.
+- Empty arrays must be handled to avoid division by zero.
 
 ### Progress
-**Day 79/100 – Completed**
-
+**Day 80/100 – Completed**
