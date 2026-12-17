@@ -1,37 +1,82 @@
-## Day 82 – Find the Largest and Smallest Element in an Array
+# Day 83 – Count Even and Odd Elements in an Array
 
-### Problem Statement
-Write a Python program to read `n` integer elements into an array and find the largest and smallest elements without using built-in `max()` and `min()` functions.
+## Problem Statement
+Write a Python program to accept `n` integers in an array, separate the even and odd elements, and count how many even and odd numbers are present.
 
-### File
-`day82_largest_smallest_in_array.py`
+## File
+`day83_count_even_odd_in_array.py`
 
-### Concepts Used
-- Python arrays
-- `array` module
-- For loops
-- If statements
-- Array indexing
-- `len()` function
-- Comparison operators
-- Conditional logic
-- Edge-case handling
+## Concepts Used
+- Python `array` module
+- Arrays and `append()`
+- `for` loops
+- `if-else` conditions
+- Modulus operator (`%`)
+- Lists
+- Counter variables
 
-### Logic
-1. Import the array module.
-2. Take the number of elements as input.
-3. Create an empty integer array.
-4. Use a for loop to collect and append all elements.
-5. Check whether the array is empty using `len(ar) == 0`.
-6. If empty, display an appropriate message.
-7. Otherwise, initialize `largest` and `smallest` with the first array element.
-8. Traverse the array using another for loop.
-9. If the current element is greater than `largest`, update `largest`.
-10. If the current element is smaller than `smallest`, update `smallest`.
-11. Display both results.
+## Logic
+1. Take the number of elements from the user.
+2. Create an integer array and store the entered values.
+3. Create two empty lists: one for even numbers and one for odd numbers.
+4. Initialize `even_count` and `odd_count` to zero.
+5. Traverse the array:
+   - If `num % 2 == 0`, append it to the even list and increment `even_count`.
+   - Otherwise, append it to the odd list and increment `odd_count`.
+6. Display both lists and their respective counts.
 
-### Code
+## Code
 ```python
 from array import array
 
-n = int(input("Enter
+n = int(input("Enter number of elements in array: "))
+ar = array('i', [])
+
+for i in range(1, n + 1):
+    n1 = int(input("Enter any number: "))
+    ar.append(n1)
+
+even = []
+odd = []
+
+even_count = 0
+odd_count = 0
+
+for num in ar:
+    if num % 2 == 0:
+        even.append(num)
+        even_count += 1
+    else:
+        odd.append(num)
+        odd_count += 1
+
+print("Even numbers:", even)
+print("Odd numbers:", odd)
+print("Even count:", even_count)
+print("Odd count:", odd_count)
+```
+
+## Example Output
+```text
+Enter number of elements in array: 5
+Enter any number: 10
+Enter any number: 7
+Enter any number: 4
+Enter any number: 9
+Enter any number: 12
+
+Even numbers: [10, 4, 12]
+Odd numbers: [7, 9]
+Even count: 3
+Odd count: 2
+```
+
+## Key Learning
+Learned how to use the modulus operator to identify even and odd numbers, separate elements into lists, and use counter variables to track their frequency.
+
+## Complexity
+- **Time Complexity:** O(n), because each array element is checked once.
+- **Space Complexity:** O(n), because the even and odd lists store the elements.
+
+## Progress
+**Day 83 / 100** – Python Programming Challenge
