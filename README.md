@@ -1,29 +1,33 @@
-# Day 83 – Count Even and Odd Elements in an Array
+# Day 84 – Linear Search in an Array
 
 ## Problem Statement
-Write a Python program to accept `n` integers in an array, separate the even and odd elements, and count how many even and odd numbers are present.
+Write a Python program to search for a given element in an array using the Linear Search algorithm. If the element is found, display its value and index; otherwise, display a not-found message.
 
 ## File
-`day83_count_even_odd_in_array.py`
+`day84_linear_search_in_array.py`
 
 ## Concepts Used
 - Python `array` module
 - Arrays and `append()`
 - `for` loops
-- `if-else` conditions
-- Modulus operator (`%`)
-- Lists
-- Counter variables
+- Conditional statements (`if`)
+- Array indexing
+- Boolean variables (`True` and `False`)
+- `break` statement
+- Linear Search algorithm
 
 ## Logic
 1. Take the number of elements from the user.
 2. Create an integer array and store the entered values.
-3. Create two empty lists: one for even numbers and one for odd numbers.
-4. Initialize `even_count` and `odd_count` to zero.
-5. Traverse the array:
-   - If `num % 2 == 0`, append it to the even list and increment `even_count`.
-   - Otherwise, append it to the odd list and increment `odd_count`.
-6. Display both lists and their respective counts.
+3. Ask the user for the element to search.
+4. Initialize a Boolean variable `found = False`.
+5. Traverse the array using a `for` loop and `range(len(ar))`.
+6. Compare each element with the search value.
+7. If a match is found:
+   - Set `found = True`.
+   - Store the current index.
+   - Use `break` to stop searching.
+8. After the loop, display the element and its index if found; otherwise, display a not-found message.
 
 ## Code
 ```python
@@ -36,47 +40,42 @@ for i in range(1, n + 1):
     n1 = int(input("Enter any number: "))
     ar.append(n1)
 
-even = []
-odd = []
+n2 = int(input("Enter number you want to check in an array: "))
 
-even_count = 0
-odd_count = 0
+found = False
 
-for num in ar:
-    if num % 2 == 0:
-        even.append(num)
-        even_count += 1
-    else:
-        odd.append(num)
-        odd_count += 1
+for i in range(len(ar)):
+    if ar[i] == n2:
+        found = True
+        index = i
+        break
 
-print("Even numbers:", even)
-print("Odd numbers:", odd)
-print("Even count:", even_count)
-print("Odd count:", odd_count)
+if found == True:
+    print("Found:", n2, "at index", index, ".")
+else:
+    print("Number not found in array.")
 ```
 
 ## Example Output
 ```text
 Enter number of elements in array: 5
 Enter any number: 10
-Enter any number: 7
-Enter any number: 4
-Enter any number: 9
-Enter any number: 12
+Enter any number: 20
+Enter any number: 30
+Enter any number: 40
+Enter any number: 50
+Enter number you want to check in an array: 30
 
-Even numbers: [10, 4, 12]
-Odd numbers: [7, 9]
-Even count: 3
-Odd count: 2
+Found: 30 at index 2.
 ```
 
-## Key Learning
-Learned how to use the modulus operator to identify even and odd numbers, separate elements into lists, and use counter variables to track their frequency.
+## Complexity Analysis
+- **Best Case:** O(1) – The element is found at the first index.
+- **Worst Case:** O(n) – The element is at the last index or is not present.
+- **Space Complexity:** O(1) – Only a constant amount of extra search space is used.
 
-## Complexity
-- **Time Complexity:** O(n), because each array element is checked once.
-- **Space Complexity:** O(n), because the even and odd lists store the elements.
+## Key Learning
+Learned how Linear Search checks array elements sequentially, how Boolean flags track search results, how indexing identifies an element's position, and how `break` stops unnecessary iterations.
 
 ## Progress
-**Day 83 / 100** – Python Programming Challenge
+**Day 84 / 100** – Python Programming Challenge
