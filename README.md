@@ -1,59 +1,45 @@
-# Day 84 – Linear Search in an Array
+# Day 85 – Reverse the Elements of an Array
 
 ## Problem Statement
-Write a Python program to search for a given element in an array using the Linear Search algorithm. If the element is found, display its value and index; otherwise, display a not-found message.
+Write a Python program to accept `n` integers in an array and reverse the order of its elements without using built-in reverse functions.
 
 ## File
-`day84_linear_search_in_array.py`
+`day85_reverse_elements_of_array.py`
 
 ## Concepts Used
 - Python `array` module
 - Arrays and `append()`
 - `for` loops
-- Conditional statements (`if`)
+- `range()` function
 - Array indexing
-- Boolean variables (`True` and `False`)
-- `break` statement
-- Linear Search algorithm
+- Backward traversal
 
 ## Logic
 1. Take the number of elements from the user.
-2. Create an integer array and store the entered values.
-3. Ask the user for the element to search.
-4. Initialize a Boolean variable `found = False`.
-5. Traverse the array using a `for` loop and `range(len(ar))`.
-6. Compare each element with the search value.
-7. If a match is found:
-   - Set `found = True`.
-   - Store the current index.
-   - Use `break` to stop searching.
-8. After the loop, display the element and its index if found; otherwise, display a not-found message.
+2. Create two empty integer arrays: `ar` and `ar2`.
+3. Accept the elements and store them in the original array `ar`.
+4. Traverse the original array backwards using `range(len(ar)-1, -1, -1)`.
+5. Access each element using its index.
+6. Append each element to the second array `ar2`.
+7. Display the reversed array.
 
 ## Code
 ```python
 from array import array
 
 n = int(input("Enter number of elements in array: "))
+
 ar = array('i', [])
+ar2 = array('i', [])
 
-for i in range(1, n + 1):
-    n1 = int(input("Enter any number: "))
-    ar.append(n1)
+for a in range(1, n + 1):
+    nw = int(input("Enter any number: "))
+    ar.append(nw)
 
-n2 = int(input("Enter number you want to check in an array: "))
+for i in range(len(ar) - 1, -1, -1):
+    ar2.append(ar[i])
 
-found = False
-
-for i in range(len(ar)):
-    if ar[i] == n2:
-        found = True
-        index = i
-        break
-
-if found == True:
-    print("Found:", n2, "at index", index, ".")
-else:
-    print("Number not found in array.")
+print(ar2)
 ```
 
 ## Example Output
@@ -64,18 +50,16 @@ Enter any number: 20
 Enter any number: 30
 Enter any number: 40
 Enter any number: 50
-Enter number you want to check in an array: 30
 
-Found: 30 at index 2.
+array('i', [50, 40, 30, 20, 10])
 ```
 
 ## Complexity Analysis
-- **Best Case:** O(1) – The element is found at the first index.
-- **Worst Case:** O(n) – The element is at the last index or is not present.
-- **Space Complexity:** O(1) – Only a constant amount of extra search space is used.
+- **Time Complexity:** O(n) – Each element is visited exactly once during reverse traversal.
+- **Space Complexity:** O(n) – A second array stores the reversed elements.
 
 ## Key Learning
-Learned how Linear Search checks array elements sequentially, how Boolean flags track search results, how indexing identifies an element's position, and how `break` stops unnecessary iterations.
+Learned how to traverse an array backwards using the `range()` function with a negative step, access elements through indexing, and construct a reversed array using `append()` without built-in reverse functions.
 
 ## Progress
-**Day 84 / 100** – Python Programming Challenge
+**Day 85 / 100** – Python Programming Challenge
