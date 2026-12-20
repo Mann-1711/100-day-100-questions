@@ -1,65 +1,81 @@
-# Day 85 – Reverse the Elements of an Array
+# Day 86 – Find the Second Largest Element in an Array
 
 ## Problem Statement
-Write a Python program to accept `n` integers in an array and reverse the order of its elements without using built-in reverse functions.
+Write a Python program to find the second largest distinct element in an array without using sorting or built-in maximum functions.
 
 ## File
-`day85_reverse_elements_of_array.py`
+`day86_second_largest_in_array.py`
 
 ## Concepts Used
 - Python `array` module
 - Arrays and `append()`
 - `for` loops
-- `range()` function
+- Conditional statements (`if-elif-else`)
 - Array indexing
-- Backward traversal
+- Comparison operators
+- Boolean-style sentinel values (`None`)
+- Variable updates
 
 ## Logic
 1. Take the number of elements from the user.
-2. Create two empty integer arrays: `ar` and `ar2`.
-3. Accept the elements and store them in the original array `ar`.
-4. Traverse the original array backwards using `range(len(ar)-1, -1, -1)`.
-5. Access each element using its index.
-6. Append each element to the second array `ar2`.
-7. Display the reversed array.
+2. Create an integer array and store the entered values.
+3. Check whether the array contains at least two elements.
+4. Initialize `largest` with the first array element and `second_largest` with `None`.
+5. Traverse the array:
+   - If the current element is greater than `largest`, move the previous largest into `second_largest` and update `largest`.
+   - Otherwise, if the current element is smaller than `largest` and greater than `second_largest` (or no second largest exists), update `second_largest`.
+6. After traversal, check whether a second distinct largest element exists.
+7. Display the result or an appropriate message.
 
 ## Code
 ```python
 from array import array
 
-n = int(input("Enter number of elements in array: "))
-
+n = int(input("Enter number of elements: "))
 ar = array('i', [])
-ar2 = array('i', [])
 
-for a in range(1, n + 1):
-    nw = int(input("Enter any number: "))
-    ar.append(nw)
+for i in range(1, n + 1):
+    n1 = int(input("Enter any number: "))
+    ar.append(n1)
 
-for i in range(len(ar) - 1, -1, -1):
-    ar2.append(ar[i])
+if n < 2:
+    print("Not enough elements.")
+else:
+    largest = ar[0]
+    second_largest = None
 
-print(ar2)
+    for char in ar:
+        if char > largest:
+            second_largest = largest
+            largest = char
+
+        elif char < largest and (second_largest is None or char > second_largest):
+            second_largest = char
+
+    if second_largest is None:
+        print("No second distinct largest element.")
+    else:
+        print("Second largest:", second_largest)
 ```
 
 ## Example Output
 ```text
-Enter number of elements in array: 5
+Enter number of elements: 5
 Enter any number: 10
+Enter any number: 45
 Enter any number: 20
-Enter any number: 30
-Enter any number: 40
-Enter any number: 50
+Enter any number: 80
+Enter any number: 60
 
-array('i', [50, 40, 30, 20, 10])
+Second largest: 60
 ```
 
 ## Complexity Analysis
-- **Time Complexity:** O(n) – Each element is visited exactly once during reverse traversal.
-- **Space Complexity:** O(n) – A second array stores the reversed elements.
+- **Time Complexity:** O(n) – Each element is checked once.
+- **Space Complexity:** O(1) – Only two variables are used for tracking the largest values, excluding the input array.
 
 ## Key Learning
-Learned how to traverse an array backwards using the `range()` function with a negative step, access elements through indexing, and construct a reversed array using `append()` without built-in reverse functions.
+Learned how to find the second largest distinct element using a single traversal, maintain two largest values, handle negative numbers, and use `None` to represent the absence of a second largest element.
 
 ## Progress
-**Day 85 / 100** – Python Programming Challenge
+**Day 86 / 100** – Python Programming Challenge
