@@ -1,81 +1,75 @@
-# Day 86 – Find the Second Largest Element in an Array
+# Day 87 – Count the Frequency of Each Element in an Array
 
 ## Problem Statement
-Write a Python program to find the second largest distinct element in an array without using sorting or built-in maximum functions.
+Write a Python program to count how many times each distinct element appears in an array using a dictionary.
 
 ## File
-`day86_second_largest_in_array.py`
+`day87_frequency_of_each_element_in_array.py`
 
 ## Concepts Used
 - Python `array` module
 - Arrays and `append()`
+- Python dictionaries
+- Key-value pairs
 - `for` loops
-- Conditional statements (`if-elif-else`)
-- Array indexing
-- Comparison operators
-- Boolean-style sentinel values (`None`)
-- Variable updates
+- `if-else` conditions
+- Dictionary membership using `in`
+- Increment operators (`+=`)
 
 ## Logic
 1. Take the number of elements from the user.
 2. Create an integer array and store the entered values.
-3. Check whether the array contains at least two elements.
-4. Initialize `largest` with the first array element and `second_largest` with `None`.
-5. Traverse the array:
-   - If the current element is greater than `largest`, move the previous largest into `second_largest` and update `largest`.
-   - Otherwise, if the current element is smaller than `largest` and greater than `second_largest` (or no second largest exists), update `second_largest`.
-6. After traversal, check whether a second distinct largest element exists.
-7. Display the result or an appropriate message.
+3. Create an empty dictionary named `frequency`.
+4. Traverse the array using a `for` loop.
+5. For each element:
+   - If the element already exists in the dictionary, increase its frequency by 1.
+   - Otherwise, add it to the dictionary with an initial frequency of 1.
+6. Traverse the dictionary and display each element with its frequency.
 
 ## Code
 ```python
 from array import array
 
-n = int(input("Enter number of elements: "))
+n = int(input("Enter number of elements in array: "))
 ar = array('i', [])
 
 for i in range(1, n + 1):
-    n1 = int(input("Enter any number: "))
-    ar.append(n1)
+    num = int(input("Enter any number: "))
+    ar.append(num)
 
-if n < 2:
-    print("Not enough elements.")
-else:
-    largest = ar[0]
-    second_largest = None
+frequency = {}
 
-    for char in ar:
-        if char > largest:
-            second_largest = largest
-            largest = char
-
-        elif char < largest and (second_largest is None or char > second_largest):
-            second_largest = char
-
-    if second_largest is None:
-        print("No second distinct largest element.")
+for num in ar:
+    if num in frequency:
+        frequency[num] += 1
     else:
-        print("Second largest:", second_largest)
+        frequency[num] = 1
+
+for num in frequency:
+    print(num, "occurs", frequency[num], "times")
 ```
 
 ## Example Output
 ```text
-Enter number of elements: 5
+Enter number of elements in array: 6
 Enter any number: 10
-Enter any number: 45
 Enter any number: 20
-Enter any number: 80
-Enter any number: 60
+Enter any number: 10
+Enter any number: 30
+Enter any number: 20
+Enter any number: 10
 
-Second largest: 60
+10 occurs 3 times
+20 occurs 2 times
+30 occurs 1 times
 ```
 
 ## Complexity Analysis
-- **Time Complexity:** O(n) – Each element is checked once.
-- **Space Complexity:** O(1) – Only two variables are used for tracking the largest values, excluding the input array.
+- **Time Complexity:** O(n) average case – Each element is processed once, with average constant-time dictionary operations.
+- **Space Complexity:** O(k) – The dictionary stores only distinct elements, where k is the number of unique elements.
 
 ## Key Learning
-Learned how to find the second largest distinct element using a single traversal, maintain two largest values, handle negative numbers, and use `None` to represent the absence of a second largest element.
+Learned how to use dictionaries to count the frequency of elements, check whether a key already exists, update values, and efficiently identify repeated elements in an array.
 
 ## Progress
-**Day 86 / 100** – Python Programming Challenge
+**Day 87 / 100** – Python Programming Challenge
