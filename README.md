@@ -1,73 +1,78 @@
-# Day 89 – Remove Duplicate Elements from an Array
+# Day 90 – Merge Two Arrays into One
 
 ## Problem Statement
-Write a Python program to remove duplicate elements from an array while preserving the original order of elements.
+Write a Python program to merge two arrays into a single array using loops and the `append()` method.
 
 ## File
-`day89_remove_duplicates_from_array.py`
+`day90_merge_two_arrays.py`
 
 ## Concepts Used
 - Python arrays (`array` module)
 - For loops
-- Conditional statements
-- `in` and `not in` operators
 - Array traversal
 - `append()` method
+- Multiple arrays
+- Sequential data insertion
 
 ## Logic
-1. Take the number of elements as input.
-2. Store the elements in the original array.
-3. Create a second empty array to store unique elements.
-4. Traverse the original array.
-5. Check whether each element already exists in the new array.
-6. If it doesn't exist, append it.
-7. Display the updated array.
+1. Take the number of elements for the first array.
+2. Create and fill the first array.
+3. Take the number of elements for the second array.
+4. Create and fill the second array.
+5. Create a third empty array to store the merged result.
+6. Traverse the first array and append each element to the third array.
+7. Traverse the second array and append each element to the third array.
+8. Print the merged array.
 
 ## Code
 
 ```python
 from array import array
 
-n = int(input("Enter number of elements for array: "))
-ar = array('i', [])
+n1 = int(input("Enter number of elements for array a: "))
+a = array('i', [])
 
-for i in range(1, n + 1):
-    n1 = int(input("Enter any number: "))
-    ar.append(n1)
+n2 = int(input("Enter number of elements for array b: "))
+b = array('i', [])
 
-print("Old Array:", ar)
+for i in range(1, n1 + 1):
+    n = int(input("Enter any number: "))
+    a.append(n)
 
-bc = array('i', [])
+for i in range(1, n2 + 1):
+    n = int(input("Enter any number: "))
+    b.append(n)
 
-for char in ar:
-    if char not in bc:
-        bc.append(char)
+c = array('i', [])
 
-print("Updated Array:", bc)
+for char in a:
+    c.append(char)
+
+for char in b:
+    c.append(char)
+
+print(c)
 ```
 
 ## Example Output
 
 ```text
-Enter number of elements for array: 6
-Enter any number: 10
-Enter any number: 20
-Enter any number: 10
-Enter any number: 30
-Enter any number: 20
-Enter any number: 40
+Enter number of elements for array a: 3
+Enter number of elements for array b: 3
 
-Old Array: array('i', [10, 20, 10, 30, 20, 40])
-Updated Array: array('i', [10, 20, 30, 40])
+Array a: [10, 20, 30]
+Array b: [40, 50, 60]
+
+Merged Array: [10, 20, 30, 40, 50, 60]
 ```
 
 ## Complexity Analysis
-- **Time Complexity:** O(n²) – Membership checking takes linear time for each element.
-- **Space Complexity:** O(n) – A second array stores unique elements.
+- **Time Complexity:** O(n + m) – Each element from both arrays is visited once.
+- **Space Complexity:** O(n + m) – A third array stores all merged elements.
 
 ## Key Learning
-Learned how to remove duplicate elements using the `not in` operator and a second array while maintaining the original order.
+Learned how to merge two arrays into one using separate loops and the `append()` method without relying on built-in merging methods.
 
 ---
 
-**Progress: Day 89 / 100**
+**Progress: Day 90 / 100**
