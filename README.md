@@ -1,78 +1,79 @@
-# Day 90 – Merge Two Arrays into One
+# Day 91 – Sum of Even-Indexed and Odd-Indexed Elements
 
 ## Problem Statement
-Write a Python program to merge two arrays into a single array using loops and the `append()` method.
+Write a Python program to calculate the sum of all elements at even indexes and odd indexes separately in an array.
 
 ## File
-`day90_merge_two_arrays.py`
+`day91_sum_even_odd_indexed_elements.py`
 
 ## Concepts Used
 - Python arrays (`array` module)
 - For loops
-- Array traversal
-- `append()` method
-- Multiple arrays
-- Sequential data insertion
+- `range()` function
+- Array indexing
+- Modulus operator (`%`)
+- Conditional statements
+- Accumulator variables
 
 ## Logic
-1. Take the number of elements for the first array.
-2. Create and fill the first array.
-3. Take the number of elements for the second array.
-4. Create and fill the second array.
-5. Create a third empty array to store the merged result.
-6. Traverse the first array and append each element to the third array.
-7. Traverse the second array and append each element to the third array.
-8. Print the merged array.
+1. Take the number of elements as input.
+2. Store all elements in an array.
+3. Initialize two variables for even-indexed and odd-indexed sums.
+4. Traverse the array using its indexes.
+5. Check whether the current index is divisible by 2.
+6. If the index is even, add its element to the even sum.
+7. Otherwise, add its element to the odd sum.
+8. Display both sums separately.
 
 ## Code
 
 ```python
 from array import array
 
-n1 = int(input("Enter number of elements for array a: "))
+n = int(input("Enter number of elements for array a: "))
 a = array('i', [])
 
-n2 = int(input("Enter number of elements for array b: "))
-b = array('i', [])
+for i in range(1, n + 1):
+    n1 = int(input("Enter any number: "))
+    a.append(n1)
 
-for i in range(1, n1 + 1):
-    n = int(input("Enter any number: "))
-    a.append(n)
+odd = 0
+even = 0
 
-for i in range(1, n2 + 1):
-    n = int(input("Enter any number: "))
-    b.append(n)
+for char in range(0, len(a)):
+    if char % 2 == 0:
+        num = a[char]
+        even = num + even
 
-c = array('i', [])
+    if char % 2 != 0:
+        num = a[char]
+        odd = num + odd
 
-for char in a:
-    c.append(char)
-
-for char in b:
-    c.append(char)
-
-print(c)
+print("sum of all even-indexed elements:", even)
+print("sum of all odd-indexed elements:", odd)
 ```
 
 ## Example Output
 
 ```text
-Enter number of elements for array a: 3
-Enter number of elements for array b: 3
+Enter number of elements for array a: 5
+Enter any number: 10
+Enter any number: 15
+Enter any number: 20
+Enter any number: 25
+Enter any number: 30
 
-Array a: [10, 20, 30]
-Array b: [40, 50, 60]
-
-Merged Array: [10, 20, 30, 40, 50, 60]
+sum of all even-indexed elements: 60
+sum of all odd-indexed elements: 40
 ```
 
 ## Complexity Analysis
-- **Time Complexity:** O(n + m) – Each element from both arrays is visited once.
-- **Space Complexity:** O(n + m) – A third array stores all merged elements.
+- **Time Complexity:** O(n) – Each array element is visited once.
+- **Space Complexity:** O(1) – Only two accumulator variables are used, excluding the input array.
 
 ## Key Learning
-Learned how to merge two arrays into one using separate loops and the `append()` method without relying on built-in merging methods.
+Learned the difference between an array's index and its value, and how to use indexing and the modulus operator to calculate separate sums.
 
 ---
 
-**Progress: Day 90 / 100**
+**Progress: Day 91 / 100**
